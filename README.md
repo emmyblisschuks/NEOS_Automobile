@@ -182,8 +182,8 @@ git push -u origin main
 
 ## 📞 Contact & WhatsApp
 
-Phone number configured: **+234 816 246 5247**
-To update: search `2348162465247` in the codebase and replace with your new number.
+Phone number configured: **+234 816 287 3089**
+To update: search `2348162873089` in the codebase and replace with your new number.
 
 ---
 

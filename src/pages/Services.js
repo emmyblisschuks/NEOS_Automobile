@@ -148,7 +148,7 @@ export default function Services() {
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/contact" className="btn-primary">Talk to Us</Link>
-            <a href="https://wa.me/2348162465247" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ borderColor: '#25D366', color: '#25D366' }}
+            <a href="https://wa.me/2348162873089" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ borderColor: '#25D366', color: '#25D366' }}
               onMouseEnter={e => { e.currentTarget.style.background = '#25D366'; e.currentTarget.style.color = '#fff'; }}
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#25D366'; }}>
               WhatsApp Us

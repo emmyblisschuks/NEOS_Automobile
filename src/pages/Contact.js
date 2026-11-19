@@ -45,7 +45,8 @@ export default function Contact() {
               <h2 style={{ fontWeight: 700, fontSize: '1.3rem', marginBottom: '2rem', color: 'var(--text-primary)' }}>Reach Us Directly</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
                 <ContactItem icon="📞" label="Call Us" value="+234 816 287 3089" href="tel:+2348162873089" />
-                <ContactItem icon="💬" label="WhatsApp" value="+234 816 246 5247" href="https://wa.me/2348162465247" />
+                <ContactItem icon="💬" label="WhatsApp" value="+234 816 287 3089" href="https://wa.me/2348162873089" />
+                <ContactItem icon="✉️" label="Email" value="neosautomobile2026@gmail.com" href="mailto:neosautomobile2026@gmail.com" />
               </div>
               <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.75rem' }}>
                 <h3 style={{ fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)', fontSize: '1rem' }}>We Specialise In</h3>
@@ -69,7 +70,7 @@ export default function Contact() {
                   <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
                   <h3 style={{ fontWeight: 700, fontSize: '1.2rem', marginBottom: '0.5rem' }}>Message Received!</h3>
                   <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.7 }}>We've received your enquiry and will get back to you within 24 hours. For faster response, WhatsApp us directly.</p>
-                  <a href="https://wa.me/2348162465247" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ marginTop: '1.5rem', display: 'inline-flex' }}>Continue on WhatsApp</a>
+                  <a href="https://wa.me/2348162873089" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ marginTop: '1.5rem', display: 'inline-flex' }}>Continue on WhatsApp</a>
                 </div>
               ) : (
                 <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

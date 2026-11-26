@@ -2,13 +2,12 @@ import React, { useState } from 'react';
 import { supabase } from '../lib/supabase';
 
 const SERVICES = ['Full Exterior Conversion', 'Full Interior Conversion', 'Painting & Buffing', 'Body Work', 'Electrical Repairs', 'Upgrade & Styling', 'Not sure – need advice'];
-const BRANDS = ['Toyota', 'Lexus', 'Mercedes-Benz', 'Range Rover', 'G-Wagon', 'Other'];
 const CONTACT_METHODS = ['WhatsApp', 'Phone Call', 'Email'];
 
 const inputStyle = { width: '100%', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '10px', padding: '0.85rem 1rem', color: 'var(--text-primary)', fontSize: '0.9rem', fontFamily: 'inherit', outline: 'none', transition: 'border-color 0.25s ease' };
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', car_brand: '', car_model: '', service_type: '', preferred_contact: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', car_brand: 'Mercedes-Benz', car_model: '', service_type: '', preferred_contact: '', message: '' });
   const [status, setStatus] = useState('idle');
 
   const handle = (e) => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
@@ -22,7 +21,7 @@ export default function Contact() {
       const { error } = await supabase.from('contacts').insert([form]);
       if (error) throw error;
       setStatus('success');
-      setForm({ name: '', email: '', phone: '', car_brand: '', car_model: '', service_type: '', preferred_contact: '', message: '' });
+      setForm({ name: '', email: '', phone: '', car_brand: 'Mercedes-Benz', car_model: '', service_type: '', preferred_contact: '', message: '' });
     } catch { setStatus('error'); }
   };
 
@@ -49,8 +48,8 @@ export default function Contact() {
                 <ContactItem icon="✉️" label="Email" value="neosautomobile2026@gmail.com" href="mailto:neosautomobile2026@gmail.com" />
               </div>
               <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.75rem' }}>
-                <h3 style={{ fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)', fontSize: '1rem' }}>We Specialise In</h3>
-                {['Toyota', 'Lexus', 'Mercedes-Benz', 'Range Rover', 'G-Wagon'].map(b => (
+                <h3 style={{ fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)', fontSize: '1rem' }}>We Specialise In — Mercedes-Benz Only</h3>
+                {['Mercedes-Benz', 'G-Wagon (G-Class)', 'AMG'].map(b => (
                   <div key={b} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.6rem' }}>
                     <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent-blue)' }} />
                     <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>{b}</span>
@@ -88,18 +87,9 @@ export default function Contact() {
                     <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.4rem', letterSpacing: '0.05em' }}>Email Address *</label>
                     <input name="email" type="email" value={form.email} onChange={handle} onFocus={handleFocus} onBlur={handleBlur} required placeholder="your@email.com" style={inputStyle} />
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                    <div>
-                      <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.4rem', letterSpacing: '0.05em' }}>Car Brand *</label>
-                      <select name="car_brand" value={form.car_brand} onChange={handle} onFocus={handleFocus} onBlur={handleBlur} required style={{ ...inputStyle, cursor: 'pointer' }}>
-                        <option value="">Select brand</option>
-                        {BRANDS.map(b => <option key={b} value={b}>{b}</option>)}
-                      </select>
-                    </div>
-                    <div>
-                      <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.4rem', letterSpacing: '0.05em' }}>Car Model *</label>
-                      <input name="car_model" value={form.car_model} onChange={handle} onFocus={handleFocus} onBlur={handleBlur} required placeholder="e.g. GLE 350" style={inputStyle} />
-                    </div>
+                  <div>
+                    <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.4rem', letterSpacing: '0.05em' }}>Mercedes-Benz Model *</label>
+                    <input name="car_model" value={form.car_model} onChange={handle} onFocus={handleFocus} onBlur={handleBlur} required placeholder="e.g. G63 AMG, GLE 350, S-Class" style={inputStyle} />
                   </div>
                   <div>
                     <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.4rem', letterSpacing: '0.05em' }}>Service Required *</label>

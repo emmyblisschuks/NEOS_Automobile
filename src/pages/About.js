@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-const BRANDS = ['Toyota', 'Lexus', 'Mercedes-Benz', 'Range Rover'];
+const BRANDS = ['Mercedes-Benz', 'G-Wagon (G-Class)', 'AMG'];
 const VALUES = [
   { icon: '/images/icon-precision.png', title: 'Precision First', desc: 'Every conversion is engineered with exact tolerances. We don\'t cut corners — we eliminate them.' },
   { icon: '/images/icon-quality.png', title: 'Quality Guaranteed', desc: 'We stand behind every job we do. From electrical to bodywork, our standards don\'t move.' },
-  { icon: '/images/icon-specialist.png', title: 'Specialist Focus', desc: 'We focus on four premium brands so we can know them deeply, not broadly.' },
+  { icon: '/images/icon-specialist.png', title: 'Specialist Focus', desc: 'We focus on one brand — Mercedes-Benz — so we know it deeply, not broadly.' },
   { icon: '/images/icon-modern.png', title: 'Modern Methods', desc: 'We combine experienced hands with modern diagnostics and equipment for the best outcome.' },
 ];
 
@@ -24,7 +24,7 @@ export default function About() {
               Who We Are
             </h1>
             <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: 1.8, maxWidth: '580px' }}>
-              NEOS Automobile is a specialist conversion and upgrade workshop built for drivers who refuse to settle. We were founded with a singular focus: take premium vehicles and make them better — mechanically, aesthetically, and electrically.
+              NEOS Automotive Transformation and Engineering is a Mercedes-Benz specialist workshop built for drivers who refuse to settle. We were founded with a singular focus: take Benz and G-Wagon vehicles and make them better — mechanically, aesthetically, and electrically.
             </p>
           </div>
         </div>
@@ -36,12 +36,12 @@ export default function About() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem', alignItems: 'start' }}>
             <div>
               <span className="section-label">Our Story</span>
-              <h2 className="section-title">Built from a Passion\nfor the Machine</h2>
+              <h2 className="section-title">Built from a Passion<br />for the Machine</h2>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-                NEOS Automobile started from a simple observation: too many quality vehicles were being underserved. Owners of Toyota Land Cruisers, Lexus SUVs, Range Rovers and Mercedes-Benz flagships deserved more than generic mechanics — they deserved specialists.
+                NEOS started from a simple observation: too many Mercedes-Benz vehicles were being underserved. Owners of G-Wagons, AMG models and Benz flagships deserved more than generic mechanics — they deserved specialists.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-                So we built a workshop that does exactly that. Every technician at NEOS is trained specifically on the platforms we serve. Every conversion follows a strict quality process. Every vehicle leaves better than it arrived.
+                So we built a workshop that does exactly that. Every technician at NEOS is trained specifically on Mercedes-Benz. Every conversion follows a strict quality process. Every vehicle leaves better than it arrived.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8 }}>
                 We're a startup — but we're a startup built by people who've spent years in the industry. We bring that experience to every job, no matter the size.
@@ -49,10 +49,10 @@ export default function About() {
             </div>
             <div>
               <div style={{ display: 'grid', gap: '1rem' }}>
-                <img src="/images/hero1.jpg" alt="Engine conversion" style={{ borderRadius: '14px', width: '100%', height: '260px', objectFit: 'cover' }} />
+                <img src="/images/gallery/g63-side.jpg" alt="G63 AMG side profile" style={{ borderRadius: '14px', width: '100%', height: '260px', objectFit: 'cover' }} />
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                  <img src="/images/hero3.jpg" alt="Engine" style={{ borderRadius: '14px', height: '160px', objectFit: 'cover', width: '100%' }} />
-                  <img src="/images/hero4.jpg" alt="Workshop" style={{ borderRadius: '14px', height: '160px', objectFit: 'cover', width: '100%' }} />
+                  <img src="/images/gallery/g63-red-cockpit.jpg" alt="Red leather G63 cockpit" style={{ borderRadius: '14px', height: '160px', objectFit: 'cover', width: '100%' }} />
+                  <img src="/images/gallery/g63-rear-cabin.jpg" alt="Burgundy rear cabin with starlight headliner" style={{ borderRadius: '14px', height: '160px', objectFit: 'cover', width: '100%' }} />
                 </div>
               </div>
             </div>
@@ -97,9 +97,9 @@ export default function About() {
       <section className="section-padding">
         <div className="container" style={{ textAlign: 'center' }}>
           <span className="section-label">Our Focus</span>
-          <h2 className="section-title">Brands We Specialise In</h2>
+          <h2 className="section-title">Mercedes-Benz Only</h2>
           <p className="section-subtitle" style={{ margin: '0 auto 3rem' }}>
-            We chose depth over breadth. Mastery over generality.
+            One brand. Mastery over generality.
           </p>
           <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
             {BRANDS.map(brand => (

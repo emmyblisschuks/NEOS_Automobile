@@ -4,13 +4,14 @@ import { supabase } from '../lib/supabase';
 const CATEGORIES = ['all', 'conversion', 'bodywork', 'painting', 'interior', 'upgrade'];
 
 const PLACEHOLDER_ITEMS = [
-  { id: 1, title: 'Audi A6 — Exterior Conversion', category: 'conversion', image_url: '/images/hero1.jpg', car_brand: 'Audi', description: 'Front fascia and body kit conversion to RS6 spec' },
-  { id: 2, title: 'Toyota Corolla — Body Restoration', category: 'bodywork', image_url: '/images/hero2.jpg', car_brand: 'Toyota', description: 'Rear-end collision repair and full body restoration' },
-  { id: 3, title: 'Porsche Cayenne — Body Work', category: 'bodywork', image_url: '/images/hero3.jpg', car_brand: 'Porsche', description: 'Rear quarter panel repair and refinish' },
-  { id: 4, title: 'Audi A3 — Collision Repair', category: 'bodywork', image_url: '/images/hero4.jpg', car_brand: 'Audi', description: 'Front fender and headlight assembly restoration' },
-  { id: 5, title: 'Toyota Camry — Full Restoration', category: 'bodywork', image_url: '/images/hero5.jpg', car_brand: 'Toyota', description: 'Front bumper and hood repair after accident' },
-  { id: 6, title: 'Mercedes G-Wagon — Showcase', category: 'upgrade', image_url: '/images/hero6.jpg', car_brand: 'Mercedes-Benz', description: 'Premium G63 AMG full detail and presentation' },
-  { id: 7, title: 'Mercedes S-Class — Detail', category: 'upgrade', image_url: '/images/hero7.jpg', car_brand: 'Mercedes-Benz', description: 'S-Class exterior detail and finish enhancement' },
+  { id: 1, title: 'G63 AMG — Front Fascia', category: 'conversion', image_url: '/images/gallery/g63-front.jpg', car_brand: 'Mercedes-Benz', description: 'Black vertical-slat grille, LED headlights and a clean grey finish.', focus: 'center 40%' },
+  { id: 2, title: 'G63 AMG — Side Profile & Wheels', category: 'upgrade', image_url: '/images/gallery/g63-side.jpg', car_brand: 'Mercedes-Benz', description: 'Gloss black multi-spoke wheels, side steps and a flawless grey finish.', focus: 'center' },
+  { id: 3, title: 'G63 AMG — Rear View', category: 'painting', image_url: '/images/gallery/g63-rear.jpg', car_brand: 'Mercedes-Benz', description: 'Smooth, even paintwork with the spare-wheel cover and G63 AMG badging.', focus: 'center 35%' },
+  { id: 4, title: 'G63 AMG — Red Leather Cockpit', category: 'interior', image_url: '/images/gallery/g63-red-cockpit.jpg', car_brand: 'Mercedes-Benz', description: 'Red diamond-stitched seats, carbon-fibre AMG steering wheel and widescreen digital cockpit.', focus: 'center 45%' },
+  { id: 5, title: 'G63 AMG — Red & Black Dashboard', category: 'interior', image_url: '/images/gallery/g63-red-dash.jpg', car_brand: 'Mercedes-Benz', description: 'Full red leather dash and centre console with turbine-style vents and a large infotainment screen.', focus: 'center 40%' },
+  { id: 6, title: 'G63 AMG — Red Leather Passenger Side', category: 'interior', image_url: '/images/gallery/g63-red-passenger.jpg', car_brand: 'Mercedes-Benz', description: 'Red leather door cards, console and dash panels finished with diamond stitching.', focus: 'center 55%' },
+  { id: 7, title: 'G63 AMG — Burgundy Quilted Front Seats', category: 'interior', image_url: '/images/gallery/g63-burgundy-seats.jpg', car_brand: 'Mercedes-Benz', description: 'Custom burgundy leather with quilted inserts and red ambient lighting throughout the cabin.', focus: 'center 30%' },
+  { id: 8, title: 'G63 AMG — Rear Cabin & Starlight Roof', category: 'interior', image_url: '/images/gallery/g63-rear-cabin.jpg', car_brand: 'Mercedes-Benz', description: 'Burgundy diamond-quilted rear seats, rear armrest tablet and fibre-optic starlight headliner.', focus: 'center 35%' },
 ];
 
 export default function Gallery() {
@@ -30,6 +31,7 @@ export default function Gallery() {
     finally { setLoading(false); }
   };
 
+  const visibleCategories = CATEGORIES.filter(c => c === 'all' || items.some(i => i.category === c));
   const filtered = filter === 'all' ? items : items.filter(i => i.category === filter);
 
   return (
@@ -79,14 +81,14 @@ export default function Gallery() {
         <div className="container" style={{ position: 'relative', zIndex: 2, width: '100%' }}>
           <span className="section-label">Our Work</span>
           <h1 className="section-title" style={{ fontSize: 'clamp(2.5rem,5vw,4rem)', textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}>Gallery</h1>
-          <p className="section-subtitle" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.5)' }}>Real transformations. Every photo tells a story of what NEOS can do.</p>
+          <p className="section-subtitle" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.5)' }}>Real transformations. Every photo tells a story of what NEOS can do for your Mercedes-Benz.</p>
         </div>
       </section>
 
       <section style={{ background: 'var(--bg-secondary)', padding: '1.5rem 0', position: 'sticky', top: '70px', zIndex: 100, borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-            {CATEGORIES.map(cat => (
+            {visibleCategories.map(cat => (
               <button key={cat} onClick={() => setFilter(cat)} style={{ background: filter === cat ? 'var(--accent-blue)' : 'transparent', color: filter === cat ? '#fff' : 'var(--text-secondary)', border: `1px solid ${filter === cat ? 'var(--accent-blue)' : 'var(--border)'}`, padding: '0.4rem 1rem', borderRadius: '50px', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', textTransform: 'capitalize', transition: 'all 0.25s ease' }}>
                 {cat}
               </button>
@@ -135,8 +137,8 @@ function GalleryCard({ item, onClick }) {
   return (
     <div onClick={onClick} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       style={{ borderRadius: '14px', overflow: 'hidden', cursor: 'pointer', position: 'relative', background: 'var(--bg-card)', border: '1px solid var(--border)', transition: 'all 0.3s ease', transform: hovered ? 'translateY(-4px)' : 'translateY(0)', boxShadow: hovered ? '0 16px 40px rgba(0,0,0,0.4)' : 'none' }}>
-      <div style={{ position: 'relative', overflow: 'hidden', height: '230px' }}>
-        <img src={item.image_url} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease', transform: hovered ? 'scale(1.06)' : 'scale(1)' }} />
+      <div style={{ position: 'relative', overflow: 'hidden', height: '300px' }}>
+        <img src={item.image_url} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: item.focus || 'center', transition: 'transform 0.5s ease', transform: hovered ? 'scale(1.06)' : 'scale(1)' }} />
         <div style={{ position: 'absolute', inset: 0, background: hovered ? 'rgba(0,0,0,0.35)' : 'transparent', transition: 'background 0.3s ease', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {hovered && <div style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 600, animation: 'fadeIn 0.2s ease' }}>View ↗</div>}
         </div>

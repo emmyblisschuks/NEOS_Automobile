@@ -47,9 +47,9 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <img src="/images/logo.jpeg" alt="NEOS Automobile" style={{ height: '48px', borderRadius: '6px', marginBottom: '1rem' }} />
+            <img src="/images/logo.jpeg" alt="NEOS Automotive Transformation and Engineering" style={{ height: '48px', borderRadius: '6px', marginBottom: '1rem' }} />
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.7, maxWidth: '260px' }}>
-              Premium automobile conversions and upgrades. Specialists in Toyota, Lexus, Benz, Range Rover & G-Wagon.
+              Premium automotive transformation and engineering. Mercedes-Benz specialists — Benz and G-Wagon only.
             </p>
             {/* Social icons */}
             <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
@@ -91,7 +91,7 @@ export default function Footer() {
           {/* Specialists */}
           <div>
             <h4 style={{ color: 'var(--text-primary)', fontWeight: 700, marginBottom: '1.25rem', fontSize: '0.95rem' }}>Specialists In</h4>
-            {['Toyota', 'Lexus', 'Mercedes-Benz', 'Range Rover', 'G-Wagon'].map(brand => (
+            {['Mercedes-Benz', 'G-Wagon (G-Class)', 'AMG'].map(brand => (
               <div key={brand} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: '0.6rem' }}>
                 <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--accent-blue)', flexShrink: 0 }} />
                 {brand}
@@ -102,7 +102,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div style={{ borderTop: '1px solid var(--border)', padding: '1.5rem 0', display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'space-between', alignItems: 'center' }}>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>© {year} NEOS Automobile. All rights reserved.</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>© {year} NEOS Automotive Transformation and Engineering. All rights reserved.</p>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>Built for precision. Engineered for excellence.</p>
         </div>
       </div>

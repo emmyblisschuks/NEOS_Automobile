@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
 const HERO_SLIDES = [
-  { image: '/images/hero6.jpg', label: 'Premium Vehicles', title: 'Where Luxury\nMeets Transformation', subtitle: 'We turn heads before you even step out. Aesthetic upgrades for the most premium vehicles on the road.' },
-  { image: '/images/hero1.jpg', label: 'Exterior Conversion', title: 'From Standard\nto Stunning', subtitle: 'Full exterior conversions that redefine what your vehicle looks like — inside out.' },
-  { image: '/images/hero3.jpg', label: 'Body Restoration', title: 'Every Dent Tells\na Story. We End It.', subtitle: 'Accident damage, wear and tear — we restore your vehicle to better than showroom condition.' },
-  { image: '/images/hero7.jpg', label: 'Mercedes Specialists', title: 'Benz. Lexus.\nToyota. Range Rover.', subtitle: 'Specialist-level knowledge of the brands that matter. Your vehicle is in the right hands.' },
-  { image: '/images/hero5.jpg', label: 'Before & After', title: 'Results That\nSpeak for Themselves', subtitle: 'See the difference NEOS makes. Every transformation is a job we stand behind.' },
+  { image: '/images/gallery/g63-front.jpg', position: 'center 55%', label: 'Mercedes-Benz Specialists', title: 'Where Luxury\nMeets Transformation', subtitle: 'We turn heads before you even step out. Aesthetic upgrades for the most premium vehicles on the road.' },
+  { image: '/images/gallery/g63-side.jpg', position: 'center', label: 'Exterior Conversion', title: 'From Standard\nto Stunning', subtitle: 'Full exterior conversions that redefine what your vehicle looks like — inside out.' },
+  { image: '/images/gallery/g63-red-cockpit.jpg', position: 'center 40%', label: 'Interior Conversion', title: 'Step Into\nSomething Better', subtitle: 'Custom leather, stitching, trim and lighting — a cabin built around you.' },
+  { image: '/images/gallery/g63-rear.jpg', position: 'center 45%', label: 'Benz Only', title: 'We Do Benz.\nNothing Else.', subtitle: 'Specialist-level knowledge of one brand. Your Mercedes-Benz is in the right hands.' },
+  { image: '/images/gallery/g63-rear-cabin.jpg', position: 'center 35%', label: 'Our Work', title: 'Results That\nSpeak for Themselves', subtitle: 'See the difference NEOS makes. Every transformation is a job we stand behind.' },
 ];
 
 const SERVICES = [
@@ -101,7 +101,7 @@ export default function Home() {
       {/* HERO SLIDER */}
       <section style={{ position: 'relative', height: '100vh', minHeight: '600px', overflow: 'hidden' }}>
         {HERO_SLIDES.map((s, i) => (
-          <div key={i} style={{ position: 'absolute', inset: 0, backgroundImage: `url(${s.image})`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: i === slide ? 1 : 0, transition: 'opacity 0.9s ease', zIndex: i === slide ? 1 : 0 }} />
+          <div key={i} style={{ position: 'absolute', inset: 0, backgroundImage: `url(${s.image})`, backgroundSize: 'cover', backgroundPosition: s.position || 'center', opacity: i === slide ? 1 : 0, transition: 'opacity 0.9s ease', zIndex: i === slide ? 1 : 0 }} />
         ))}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(20,20,20,0.88) 0%, rgba(20,20,20,0.45) 100%)', zIndex: 2 }} />
         <div className="container" style={{ position: 'relative', zIndex: 3, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingTop: '5rem' }}>
@@ -166,12 +166,12 @@ export default function Home() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3rem', alignItems: 'center' }}>
             <div>
               <span className="section-label">Why Choose NEOS</span>
-              <h2 className="section-title">Your Vision.\nOur Craft.</h2>
+              <h2 className="section-title">Your Vision.<br />Our Craft.</h2>
               <p className="section-subtitle" style={{ marginBottom: '2rem' }}>
-                NEOS Automobile was built for one reason — premium vehicles deserve premium transformations. We focus exclusively on aesthetics and quality so every result is something you're proud to drive.
+                NEOS Automotive Transformation and Engineering was built for one reason — Mercedes-Benz vehicles deserve premium transformations. We focus exclusively on aesthetics and quality so every result is something you're proud to drive.
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                {['Exterior & interior conversion specialists', 'Toyota, Lexus, Benz, Range Rover & G-Wagon', 'Professional painting, buffing & bodywork', 'Full restoration & custom styling'].map(item => (
+                {['Exterior & interior conversion specialists', 'Mercedes-Benz specialists — Benz & G-Wagon only', 'Professional painting, buffing & bodywork', 'Full restoration & custom styling'].map(item => (
                   <div key={item} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
                     <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: 'rgba(59,174,232,0.15)', border: '1px solid var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" strokeWidth="3"><polyline points="20 6 9 17 4 12" /></svg>
@@ -183,10 +183,10 @@ export default function Home() {
               <Link to="/about" className="btn-primary" style={{ marginTop: '2rem', display: 'inline-flex' }}>Learn About Us</Link>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-              <img src="/images/hero1.jpg" alt="Exterior conversion" style={{ borderRadius: '12px', height: '200px', width: '100%', objectFit: 'cover' }} />
-              <img src="/images/hero6.jpg" alt="G-Wagon" style={{ borderRadius: '12px', height: '200px', width: '100%', objectFit: 'cover', marginTop: '1.5rem' }} />
-              <img src="/images/hero5.jpg" alt="Before and after" style={{ borderRadius: '12px', height: '200px', width: '100%', objectFit: 'cover' }} />
-              <img src="/images/hero7.jpg" alt="Mercedes" style={{ borderRadius: '12px', height: '200px', width: '100%', objectFit: 'cover', marginTop: '1.5rem' }} />
+              <img src="/images/gallery/g63-side.jpg" alt="G63 AMG exterior" style={{ borderRadius: '12px', height: '200px', width: '100%', objectFit: 'cover' }} />
+              <img src="/images/gallery/g63-front.jpg" alt="G-Wagon front" style={{ borderRadius: '12px', height: '200px', width: '100%', objectFit: 'cover', marginTop: '1.5rem' }} />
+              <img src="/images/gallery/g63-red-dash.jpg" alt="Red leather interior conversion" style={{ borderRadius: '12px', height: '200px', width: '100%', objectFit: 'cover' }} />
+              <img src="/images/gallery/g63-burgundy-seats.jpg" alt="Burgundy quilted seats" style={{ borderRadius: '12px', height: '200px', width: '100%', objectFit: 'cover', marginTop: '1.5rem' }} />
             </div>
           </div>
         </div>
@@ -197,7 +197,7 @@ export default function Home() {
         <div className="container">
           <h2 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 800, color: 'var(--white)', marginBottom: '1rem' }}>Ready to Transform Your Vehicle?</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '480px', margin: '0 auto 2.25rem', lineHeight: 1.7 }}>
-            Tell us your car and your vision — we'll make it a reality.
+            Tell us your Mercedes-Benz and your vision — we'll make it a reality.
           </p>
           <Link to="/contact" className="btn-primary">Get a Free Quote</Link>
         </div>

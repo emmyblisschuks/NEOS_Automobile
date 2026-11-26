@@ -43,9 +43,9 @@ export default function AdminLogin() {
     }}>
       <div style={{ width: '100%', maxWidth: '400px' }}>
         <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-          <img src="/images/logo.jpeg" alt="NEOS Automobile" style={{ height: '50px', borderRadius: '8px', margin: '0 auto 1.25rem' }} />
+          <img src="/images/logo.jpeg" alt="NEOS Automotive Transformation and Engineering" style={{ height: '50px', borderRadius: '8px', margin: '0 auto 1.25rem' }} />
           <h1 style={{ color: '#e8e8e8', fontSize: '1.4rem', fontWeight: 700 }}>Admin Panel</h1>
-          <p style={{ color: '#666', fontSize: '0.875rem', marginTop: '0.4rem' }}>NEOS Automobile Management</p>
+          <p style={{ color: '#666', fontSize: '0.875rem', marginTop: '0.4rem' }}>NEOS Automotive Transformation and Engineering — Management</p>
         </div>
 
         <div style={{ background: '#1a1a1a', border: '1px solid rgba(59,174,232,0.15)', borderRadius: '16px', padding: '2rem' }}>

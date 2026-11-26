@@ -291,7 +291,7 @@ function GalleryPanel({ gallery, showAdd, setShowAdd, newItem, setNewItem, addIt
         <div style={{ background: '#1a1a1a', border: '1px solid rgba(59,174,232,0.2)', borderRadius: '14px', padding: '1.5rem', marginBottom: '1.5rem', animation: 'fadeInUp 0.3s ease' }}>
           <h3 style={{ fontWeight: 700, marginBottom: '1.25rem', fontSize: '1rem' }}>Add Gallery Item</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-            {[{ key: 'title', label: 'Title *', placeholder: 'e.g. Range Rover Full Conversion' }, { key: 'car_brand', label: 'Car Brand', placeholder: 'e.g. Range Rover' }, { key: 'description', label: 'Description', placeholder: 'Short description' }].map(f => (
+            {[{ key: 'title', label: 'Title *', placeholder: 'e.g. G63 AMG Full Interior Conversion' }, { key: 'car_brand', label: 'Car Brand', placeholder: 'e.g. Mercedes-Benz' }, { key: 'description', label: 'Description', placeholder: 'Short description' }].map(f => (
               <div key={f.key}>
                 <label style={{ fontSize: '0.75rem', color: '#666', display: 'block', marginBottom: '0.4rem', fontWeight: 600 }}>{f.label}</label>
                 <input value={newItem[f.key]} onChange={e => setNewItem(n => ({ ...n, [f.key]: e.target.value }))} placeholder={f.placeholder}

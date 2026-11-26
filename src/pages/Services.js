@@ -6,7 +6,7 @@ const SERVICES = [
     icon: '/images/icon-engine.png',
     title: 'Engine Conversion & Swap',
     category: 'Mechanical',
-    desc: 'Complete engine swaps engineered to factory tolerances. We source, install, and tune replacement or performance engines for Toyota, Lexus, Benz, and Range Rover platforms.',
+    desc: 'Complete engine swaps engineered to factory tolerances. We source, install, and tune replacement or performance engines for Mercedes-Benz platforms.',
     details: ['Engine sourcing & vetting', 'Full engine swap & mounting', 'ECU reprogramming & tuning', 'Cooling & fuel system adaptation', 'Post-swap diagnostics & road test'],
   },
   {
@@ -59,10 +59,10 @@ export default function Services() {
             Our Services
           </h1>
           <p className="section-subtitle">
-            Every service we offer is purpose-built for one goal: making your vehicle better than the day it left the factory.
+            Every service we offer is purpose-built for Mercedes-Benz and one goal: making your Benz better than the day it left the factory.
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '2rem' }}>
-            {['Toyota', 'Lexus', 'Mercedes-Benz', 'Range Rover'].map(brand => (
+            {['Mercedes-Benz', 'G-Wagon'].map(brand => (
               <span key={brand} style={{
                 background: 'rgba(59,174,232,0.1)', border: '1px solid var(--border)',
                 color: 'var(--text-secondary)', fontSize: '0.8rem', fontWeight: 600,

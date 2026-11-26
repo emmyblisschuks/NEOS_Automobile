@@ -1,4 +1,4 @@
-# NEOS Automobile Website
+# NEOS Automotive Transformation and Engineering — Website
 
 Full-stack automobile conversion & upgrade showcase website built with React + Supabase.
 
@@ -119,7 +119,7 @@ Stores all quote/enquiry form submissions.
 | name | text | Client name |
 | email | text | Client email |
 | phone | text | Client phone |
-| car_brand | text | Toyota/Lexus/Benz/Range Rover |
+| car_brand | text | Mercedes-Benz |
 | car_model | text | e.g. Land Cruiser 200 |
 | service_type | text | Selected service |
 | preferred_contact | text | WhatsApp/Phone/Email |
@@ -187,4 +187,4 @@ To update: search `2348162873089` in the codebase and replace with your new numb
 
 ---
 
-Built for NEOS Automobile 🚗
+Built for NEOS Automotive Transformation and Engineering 🚗

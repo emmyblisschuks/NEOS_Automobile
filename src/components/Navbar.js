@@ -38,7 +38,7 @@ export default function Navbar() {
 
         {/* Logo — bigger */}
         <Link to="/" style={{ display: 'flex', alignItems: 'center' }}>
-          <img src="/images/logo.jpeg" alt="NEOS Automobile" style={{ height: '52px', width: 'auto', borderRadius: '8px', transition: 'transform 0.3s ease' }}
+          <img src="/images/logo.jpeg" alt="NEOS Automotive Transformation and Engineering" style={{ height: '52px', width: 'auto', borderRadius: '8px', transition: 'transform 0.3s ease' }}
             onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.04)'}
             onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
         </Link>

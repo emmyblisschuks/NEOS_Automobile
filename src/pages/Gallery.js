@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
+import { ChevronLeft, ChevronRight, X, Expand } from 'lucide-react';
 
 const CATEGORIES = ['all', 'conversion', 'bodywork', 'painting', 'interior', 'upgrade'];
 
@@ -24,12 +25,30 @@ export default function Gallery() {
 
   const fetchGallery = async () => {
     try {
-      const { data, error } = await supabase.from('gallery').select('*').order('display_order', { ascending: true });
+      const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 3000));
+      const { data, error } = await Promise.race([
+        supabase.from('gallery').select('*').order('display_order', { ascending: true }),
+        timeout,
+      ]);
       if (error) throw error;
       setItems(data && data.length > 0 ? data : PLACEHOLDER_ITEMS);
     } catch { setItems(PLACEHOLDER_ITEMS); }
     finally { setLoading(false); }
   };
+
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightbox(null);
+      else if (e.key === 'ArrowLeft') setLightbox(l => (l - 1 + filtered.length) % filtered.length);
+      else if (e.key === 'ArrowRight') setLightbox(l => (l + 1) % filtered.length);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prevOverflow; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lightbox, filter, items]);
 
   const visibleCategories = CATEGORIES.filter(c => c === 'all' || items.some(i => i.category === c));
   const filtered = filter === 'all' ? items : items.filter(i => i.category === filter);
@@ -53,7 +72,8 @@ export default function Gallery() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
+          poster="/images/gallery-hero-poster.jpg"
           aria-hidden="true"
           style={{
             position: 'absolute',
@@ -114,7 +134,7 @@ export default function Gallery() {
       {lightbox !== null && (
         <div onClick={() => setLightbox(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.92)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', animation: 'fadeIn 0.2s ease' }}>
           <button style={{ position: 'absolute', left: '1rem', background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '50%', width: '48px', height: '48px', color: '#fff', cursor: 'pointer', fontSize: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-            onClick={e => { e.stopPropagation(); setLightbox(l => (l - 1 + filtered.length) % filtered.length); }}>‹</button>
+            onClick={e => { e.stopPropagation(); setLightbox(l => (l - 1 + filtered.length) % filtered.length); }}><ChevronLeft size={26} /></button>
           <div onClick={e => e.stopPropagation()} style={{ maxWidth: '900px', width: '100%' }}>
             <img src={filtered[lightbox]?.image_url} alt={filtered[lightbox]?.title} style={{ width: '100%', maxHeight: '80vh', objectFit: 'contain', borderRadius: '12px' }} />
             <div style={{ textAlign: 'center', marginTop: '1rem' }}>
@@ -123,9 +143,9 @@ export default function Gallery() {
             </div>
           </div>
           <button style={{ position: 'absolute', right: '1rem', background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '50%', width: '48px', height: '48px', color: '#fff', cursor: 'pointer', fontSize: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-            onClick={e => { e.stopPropagation(); setLightbox(l => (l + 1) % filtered.length); }}>›</button>
-          <button style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '50%', width: '40px', height: '40px', color: '#fff', cursor: 'pointer', fontSize: '1.1rem' }}
-            onClick={() => setLightbox(null)}>✕</button>
+            onClick={e => { e.stopPropagation(); setLightbox(l => (l + 1) % filtered.length); }}><ChevronRight size={26} /></button>
+          <button style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '50%', width: '40px', height: '40px', color: '#fff', cursor: 'pointer', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            onClick={() => setLightbox(null)}><X size={20} /></button>
         </div>
       )}
     </main>
@@ -138,9 +158,9 @@ function GalleryCard({ item, onClick }) {
     <div onClick={onClick} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       style={{ borderRadius: '14px', overflow: 'hidden', cursor: 'pointer', position: 'relative', background: 'var(--bg-card)', border: '1px solid var(--border)', transition: 'all 0.3s ease', transform: hovered ? 'translateY(-4px)' : 'translateY(0)', boxShadow: hovered ? '0 16px 40px rgba(0,0,0,0.4)' : 'none' }}>
       <div style={{ position: 'relative', overflow: 'hidden', height: '300px' }}>
-        <img src={item.image_url} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: item.focus || 'center', transition: 'transform 0.5s ease', transform: hovered ? 'scale(1.06)' : 'scale(1)' }} />
+        <img src={item.image_url} alt={item.title} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: item.focus || 'center', transition: 'transform 0.5s ease', transform: hovered ? 'scale(1.06)' : 'scale(1)' }} />
         <div style={{ position: 'absolute', inset: 0, background: hovered ? 'rgba(0,0,0,0.35)' : 'transparent', transition: 'background 0.3s ease', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          {hovered && <div style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 600, animation: 'fadeIn 0.2s ease' }}>View ↗</div>}
+          {hovered && <div style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 600, animation: 'fadeIn 0.2s ease', display: 'flex', alignItems: 'center', gap: '0.4rem' }}><Expand size={16} /> View</div>}
         </div>
         <span style={{ position: 'absolute', top: '0.75rem', right: '0.75rem', background: 'rgba(20,20,20,0.82)', backdropFilter: 'blur(8px)', color: 'var(--accent-blue)', fontSize: '0.7rem', fontWeight: 700, textTransform: 'capitalize', padding: '0.25rem 0.65rem', borderRadius: '50px', border: '1px solid var(--border)' }}>{item.category}</span>
       </div>

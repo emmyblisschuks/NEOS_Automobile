@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { ArrowRight } from 'lucide-react';
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
@@ -75,11 +76,11 @@ export default function AdminLogin() {
               fontFamily: 'inherit', opacity: loading ? 0.7 : 1, marginTop: '0.5rem',
               transition: 'all 0.25s',
             }}>
-              {loading ? 'Signing in...' : 'Sign In →'}
+              {loading ? 'Signing in...' : <>Sign In <ArrowRight size={16} style={{ verticalAlign: 'middle' }} /></>}
             </button>
           </form>
           <p style={{ textAlign: 'center', color: '#444', fontSize: '0.75rem', marginTop: '1.5rem' }}>
-            Create your admin account in Supabase → Authentication → Users
+            Create your admin account in Supabase, then Authentication, then Users
           </p>
         </div>
       </div>

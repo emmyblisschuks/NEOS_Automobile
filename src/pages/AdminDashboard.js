@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { ArrowRight, X, Check } from 'lucide-react';
 
 const STATUS_COLORS = {
   'new': { bg: 'rgba(59,174,232,0.15)', color: '#3BAEE8', label: 'New' },
@@ -184,7 +185,7 @@ function StatsPanel({ stats, updateStat, updateStatLabel, saveStats, saving }) {
         ))}
       </div>
       <button onClick={saveStats} disabled={saving} style={{ marginTop: '1.5rem', background: '#3BAEE8', color: '#fff', border: 'none', borderRadius: '10px', padding: '0.8rem 2rem', cursor: saving ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: '0.9rem', opacity: saving ? 0.7 : 1 }}>
-        {saving ? 'Saving...' : 'Save & Update Homepage →'}
+        {saving ? 'Saving...' : <>Save & Update Homepage <ArrowRight size={15} style={{ verticalAlign: 'middle' }} /></>}
       </button>
     </div>
   );
@@ -236,7 +237,7 @@ function ContactsPanel({ contacts, selected, setSelected, updateStatus, deleteCo
               <h3 style={{ fontWeight: 700, fontSize: '1.05rem', marginBottom: '0.2rem' }}>{selected.name}</h3>
               <p style={{ color: '#666', fontSize: '0.8rem' }}>{new Date(selected.created_at).toLocaleString()}</p>
             </div>
-            <button onClick={() => setSelected(null)} style={{ background: 'none', border: 'none', color: '#555', cursor: 'pointer', fontSize: '1.2rem' }}>✕</button>
+            <button onClick={() => setSelected(null)} style={{ background: 'none', border: 'none', color: '#555', cursor: 'pointer', fontSize: '1.2rem', display: 'flex' }}><X size={20} /></button>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
             {[
@@ -310,7 +311,7 @@ function GalleryPanel({ gallery, showAdd, setShowAdd, newItem, setNewItem, addIt
             <label style={{ fontSize: '0.75rem', color: '#666', display: 'block', marginBottom: '0.4rem', fontWeight: 600 }}>Upload Image *</label>
             <input type="file" accept="image/*" onChange={async (e) => { const file = e.target.files[0]; if (file) { const url = await uploadImage(file); if (url) setNewItem(n => ({ ...n, image_url: url })); } }} style={{ color: '#e8e8e8', fontSize: '0.875rem' }} />
             {uploading && <p style={{ color: '#3BAEE8', fontSize: '0.8rem', marginTop: '0.4rem' }}>Uploading...</p>}
-            {newItem.image_url && !uploading && <p style={{ color: '#4CAF50', fontSize: '0.8rem', marginTop: '0.4rem' }}>✓ Image uploaded</p>}
+            {newItem.image_url && !uploading && <p style={{ color: '#4CAF50', fontSize: '0.8rem', marginTop: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}><Check size={14} /> Image uploaded</p>}
           </div>
           <button onClick={addItem} disabled={uploading || !newItem.title || !newItem.image_url}
             style={{ marginTop: '1.25rem', background: '#3BAEE8', color: '#fff', border: 'none', borderRadius: '8px', padding: '0.7rem 1.5rem', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600, fontSize: '0.875rem', opacity: uploading ? 0.5 : 1 }}>

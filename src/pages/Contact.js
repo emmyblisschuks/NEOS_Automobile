@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { supabase } from '../lib/supabase';
+import { Phone, MessageCircle, Mail, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const SERVICES = ['Full Exterior Conversion', 'Full Interior Conversion', 'Painting & Buffing', 'Body Work', 'Electrical Repairs', 'Upgrade & Styling', 'Not sure – need advice'];
 const CONTACT_METHODS = ['WhatsApp', 'Phone Call', 'Email'];
@@ -43,9 +44,9 @@ export default function Contact() {
             <div>
               <h2 style={{ fontWeight: 700, fontSize: '1.3rem', marginBottom: '2rem', color: 'var(--text-primary)' }}>Reach Us Directly</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
-                <ContactItem icon="📞" label="Call Us" value="+234 816 287 3089" href="tel:+2348162873089" />
-                <ContactItem icon="💬" label="WhatsApp" value="+234 816 287 3089" href="https://wa.me/2348162873089" />
-                <ContactItem icon="✉️" label="Email" value="neosautomobile2026@gmail.com" href="mailto:neosautomobile2026@gmail.com" />
+                <ContactItem icon={<Phone size={22} />} label="Call Us" value="+234 816 287 3089" href="tel:+2348162873089" />
+                <ContactItem icon={<MessageCircle size={22} />} label="WhatsApp" value="+234 816 287 3089" href="https://wa.me/2348162873089" />
+                <ContactItem icon={<Mail size={22} />} label="Email" value="neosautomobile2026@gmail.com" href="mailto:neosautomobile2026@gmail.com" />
               </div>
               <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.75rem' }}>
                 <h3 style={{ fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)', fontSize: '1rem' }}>We Specialise In — Mercedes-Benz Only</h3>
@@ -66,7 +67,7 @@ export default function Contact() {
               <h2 style={{ fontWeight: 700, fontSize: '1.3rem', marginBottom: '2rem', color: 'var(--text-primary)' }}>Send a Quote Request</h2>
               {status === 'success' ? (
                 <div style={{ background: 'rgba(59,174,232,0.08)', border: '1px solid var(--accent-blue)', borderRadius: '16px', padding: '3rem', textAlign: 'center', animation: 'fadeInUp 0.4s ease' }}>
-                  <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
+                  <div style={{ marginBottom: '1rem', color: 'var(--accent-blue)', display: 'flex', justifyContent: 'center' }}><CheckCircle2 size={56} /></div>
                   <h3 style={{ fontWeight: 700, fontSize: '1.2rem', marginBottom: '0.5rem' }}>Message Received!</h3>
                   <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.7 }}>We've received your enquiry and will get back to you within 24 hours. For faster response, WhatsApp us directly.</p>
                   <a href="https://wa.me/2348162873089" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ marginTop: '1.5rem', display: 'inline-flex' }}>Continue on WhatsApp</a>
@@ -114,7 +115,7 @@ export default function Contact() {
                   </div>
                   {status === 'error' && <p style={{ color: '#e85a5a', fontSize: '0.85rem', background: 'rgba(232,90,90,0.08)', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid rgba(232,90,90,0.2)' }}>Something went wrong. Please try again or WhatsApp us directly.</p>}
                   <button type="submit" className="btn-primary" disabled={status === 'loading'} style={{ marginTop: '0.5rem', opacity: status === 'loading' ? 0.7 : 1, justifyContent: 'center' }}>
-                    {status === 'loading' ? 'Sending...' : 'Send Quote Request →'}
+                    {status === 'loading' ? 'Sending...' : <>Send Quote Request <ArrowRight size={16} style={{ marginLeft: '0.4rem', verticalAlign: 'middle' }} /></>}
                   </button>
                 </form>
               )}
@@ -131,7 +132,7 @@ function ContactItem({ icon, label, value, href }) {
     <a href={href} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem 1.25rem', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '12px', transition: 'all 0.25s ease', color: 'inherit' }}
       onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-blue)'; e.currentTarget.style.transform = 'translateX(4px)'; }}
       onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.transform = 'translateX(0)'; }}>
-      <span style={{ fontSize: '1.4rem' }}>{icon}</span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(59,174,232,0.1)', color: 'var(--accent-blue)', flexShrink: 0 }}>{icon}</span>
       <div>
         <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{label}</p>
         <p style={{ fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.1rem' }}>{value}</p>

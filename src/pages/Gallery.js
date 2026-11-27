@@ -5,20 +5,20 @@ import { ChevronLeft, ChevronRight, X, Expand } from 'lucide-react';
 const CATEGORIES = ['all', 'conversion', 'bodywork', 'painting', 'interior', 'upgrade'];
 
 const PLACEHOLDER_ITEMS = [
-  { id: 1, title: 'G63 AMG — Front Fascia', category: 'conversion', image_url: '/images/gallery/g63-front.jpg', car_brand: 'Mercedes-Benz', description: 'Black vertical-slat grille, LED headlights and a clean grey finish.', focus: 'center 40%' },
-  { id: 2, title: 'G63 AMG — Side Profile & Wheels', category: 'upgrade', image_url: '/images/gallery/g63-side.jpg', car_brand: 'Mercedes-Benz', description: 'Gloss black multi-spoke wheels, side steps and a flawless grey finish.', focus: 'center' },
-  { id: 3, title: 'G63 AMG — Rear View', category: 'painting', image_url: '/images/gallery/g63-rear.jpg', car_brand: 'Mercedes-Benz', description: 'Smooth, even paintwork with the spare-wheel cover and G63 AMG badging.', focus: 'center 35%' },
-  { id: 4, title: 'G63 AMG — Red Leather Cockpit', category: 'interior', image_url: '/images/gallery/g63-red-cockpit.jpg', car_brand: 'Mercedes-Benz', description: 'Red diamond-stitched seats, carbon-fibre AMG steering wheel and widescreen digital cockpit.', focus: 'center 45%' },
-  { id: 5, title: 'G63 AMG — Red & Black Dashboard', category: 'interior', image_url: '/images/gallery/g63-red-dash.jpg', car_brand: 'Mercedes-Benz', description: 'Full red leather dash and centre console with turbine-style vents and a large infotainment screen.', focus: 'center 40%' },
-  { id: 6, title: 'G63 AMG — Red Leather Passenger Side', category: 'interior', image_url: '/images/gallery/g63-red-passenger.jpg', car_brand: 'Mercedes-Benz', description: 'Red leather door cards, console and dash panels finished with diamond stitching.', focus: 'center 55%' },
-  { id: 7, title: 'G63 AMG — Burgundy Quilted Front Seats', category: 'interior', image_url: '/images/gallery/g63-burgundy-seats.jpg', car_brand: 'Mercedes-Benz', description: 'Custom burgundy leather with quilted inserts and red ambient lighting throughout the cabin.', focus: 'center 30%' },
-  { id: 8, title: 'G63 AMG — Rear Cabin & Starlight Roof', category: 'interior', image_url: '/images/gallery/g63-rear-cabin.jpg', car_brand: 'Mercedes-Benz', description: 'Burgundy diamond-quilted rear seats, rear armrest tablet and fibre-optic starlight headliner.', focus: 'center 35%' },
+  { id: 1, title: 'G63 AMG — Front Fascia', category: 'conversion', image_url: '/images/gallery/g63-front.jpg', thumb: '/images/gallery/thumbs/g63-front.jpg', car_brand: 'Mercedes-Benz', description: 'Black vertical-slat grille, LED headlights and a clean grey finish.', focus: 'center 40%' },
+  { id: 2, title: 'G63 AMG — Side Profile & Wheels', category: 'upgrade', image_url: '/images/gallery/g63-side.jpg', thumb: '/images/gallery/thumbs/g63-side.jpg', car_brand: 'Mercedes-Benz', description: 'Gloss black multi-spoke wheels, side steps and a flawless grey finish.', focus: 'center' },
+  { id: 3, title: 'G63 AMG — Rear View', category: 'painting', image_url: '/images/gallery/g63-rear.jpg', thumb: '/images/gallery/thumbs/g63-rear.jpg', car_brand: 'Mercedes-Benz', description: 'Smooth, even paintwork with the spare-wheel cover and G63 AMG badging.', focus: 'center 35%' },
+  { id: 4, title: 'G63 AMG — Red Leather Cockpit', category: 'interior', image_url: '/images/gallery/g63-red-cockpit.jpg', thumb: '/images/gallery/thumbs/g63-red-cockpit.jpg', car_brand: 'Mercedes-Benz', description: 'Red diamond-stitched seats, carbon-fibre AMG steering wheel and widescreen digital cockpit.', focus: 'center 45%' },
+  { id: 5, title: 'G63 AMG — Red & Black Dashboard', category: 'interior', image_url: '/images/gallery/g63-red-dash.jpg', thumb: '/images/gallery/thumbs/g63-red-dash.jpg', car_brand: 'Mercedes-Benz', description: 'Full red leather dash and centre console with turbine-style vents and a large infotainment screen.', focus: 'center 40%' },
+  { id: 6, title: 'G63 AMG — Red Leather Passenger Side', category: 'interior', image_url: '/images/gallery/g63-red-passenger.jpg', thumb: '/images/gallery/thumbs/g63-red-passenger.jpg', car_brand: 'Mercedes-Benz', description: 'Red leather door cards, console and dash panels finished with diamond stitching.', focus: 'center 55%' },
+  { id: 7, title: 'G63 AMG — Burgundy Quilted Front Seats', category: 'interior', image_url: '/images/gallery/g63-burgundy-seats.jpg', thumb: '/images/gallery/thumbs/g63-burgundy-seats.jpg', car_brand: 'Mercedes-Benz', description: 'Custom burgundy leather with quilted inserts and red ambient lighting throughout the cabin.', focus: 'center 30%' },
+  { id: 8, title: 'G63 AMG — Rear Cabin & Starlight Roof', category: 'interior', image_url: '/images/gallery/g63-rear-cabin.jpg', thumb: '/images/gallery/thumbs/g63-rear-cabin.jpg', car_brand: 'Mercedes-Benz', description: 'Burgundy diamond-quilted rear seats, rear armrest tablet and fibre-optic starlight headliner.', focus: 'center 35%' },
 ];
 
 export default function Gallery() {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(PLACEHOLDER_ITEMS);
   const [filter, setFilter] = useState('all');
-  const [loading, setLoading] = useState(true);
+  const loading = false;
   const [lightbox, setLightbox] = useState(null);
 
   useEffect(() => { fetchGallery(); }, []);
@@ -31,9 +31,8 @@ export default function Gallery() {
         timeout,
       ]);
       if (error) throw error;
-      setItems(data && data.length > 0 ? data : PLACEHOLDER_ITEMS);
-    } catch { setItems(PLACEHOLDER_ITEMS); }
-    finally { setLoading(false); }
+      if (data && data.length > 0) setItems(data);
+    } catch { /* keep built-in photos */ }
   };
 
   useEffect(() => {
@@ -125,7 +124,7 @@ export default function Gallery() {
             <div style={{ textAlign: 'center', color: 'var(--text-secondary)', padding: '4rem 0' }}>No items in this category yet. Check back soon.</div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.25rem' }}>
-              {filtered.map((item, i) => <GalleryCard key={item.id} item={item} onClick={() => setLightbox(i)} />)}
+              {filtered.map((item, i) => <GalleryCard key={item.id} item={item} eager={i < 6} onClick={() => setLightbox(i)} />)}
             </div>
           )}
         </div>
@@ -152,13 +151,13 @@ export default function Gallery() {
   );
 }
 
-function GalleryCard({ item, onClick }) {
+function GalleryCard({ item, onClick, eager }) {
   const [hovered, setHovered] = useState(false);
   return (
     <div onClick={onClick} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       style={{ borderRadius: '14px', overflow: 'hidden', cursor: 'pointer', position: 'relative', background: 'var(--bg-card)', border: '1px solid var(--border)', transition: 'all 0.3s ease', transform: hovered ? 'translateY(-4px)' : 'translateY(0)', boxShadow: hovered ? '0 16px 40px rgba(0,0,0,0.4)' : 'none' }}>
       <div style={{ position: 'relative', overflow: 'hidden', height: '300px' }}>
-        <img src={item.image_url} alt={item.title} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: item.focus || 'center', transition: 'transform 0.5s ease', transform: hovered ? 'scale(1.06)' : 'scale(1)' }} />
+        <img src={item.thumb || item.image_url} alt={item.title} loading={eager ? 'eager' : 'lazy'} decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: item.focus || 'center', transition: 'transform 0.5s ease', transform: hovered ? 'scale(1.06)' : 'scale(1)' }} />
         <div style={{ position: 'absolute', inset: 0, background: hovered ? 'rgba(0,0,0,0.35)' : 'transparent', transition: 'background 0.3s ease', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {hovered && <div style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 600, animation: 'fadeIn 0.2s ease', display: 'flex', alignItems: 'center', gap: '0.4rem' }}><Expand size={16} /> View</div>}
         </div>
